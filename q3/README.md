@@ -1,4 +1,4 @@
-> Q3: You are tasked to build an application that can summarize long documents in both English and Malay. 
+> **Q3: You are tasked to build an application that can summarize long documents in both English and Malay.** 
 > 
 > How would you approach this problem? In your answer, cover: 
 >
@@ -7,7 +7,7 @@
 > 3. The approach for summarization (extractive vs abstractive, model choice, or LLM usage), 
 > 4. How you would evaluate the quality of the summaries.
 
-For this question, I will assume the application will  be built with foundation models instead of custom summarisation models with built-from-scratch architectures.
+For this question, I will assume the application will be built with foundation models instead of custom summarisation models with built-from-scratch architectures (justification in LLM Usage).
 
 # High-level diagram
 

@@ -28,7 +28,6 @@ def validate_tool_call(payload: Dict[str, Any]) -> Tuple[Dict[str, Any], List[st
         errors.append("Missing 'action' parameter!")
     elif not isinstance(action, str):
         errors.append("'action' parameter must be a string!")
-        action = None
     else:
         # validate action value
         action = action.strip().lower()
@@ -36,10 +35,10 @@ def validate_tool_call(payload: Dict[str, Any]) -> Tuple[Dict[str, Any], List[st
 
         if action not in ["search", "answer"]:
             errors.append("Action must be either 'search' or 'answer'!")
+
+        q = clean.get("q", None)
         if action == "search":
             # validate q since action is search
-            q = clean.get("q", None)
-
             if q is None:
                 errors.append("'q' parameter must be provided when 'action' is 'search'!")
             elif not isinstance(q, str):
@@ -48,6 +47,9 @@ def validate_tool_call(payload: Dict[str, Any]) -> Tuple[Dict[str, Any], List[st
                 errors.append("'q' parameter cannot be empty!")
             else:
                 clean["q"] = q.strip()
+        else:
+            if q is not None:
+                del clean["q"]
                 
     # any errors at this point are fatal errors; return {}
     if errors:
@@ -58,15 +60,20 @@ def validate_tool_call(payload: Dict[str, Any]) -> Tuple[Dict[str, Any], List[st
     if k is None:
         k = 3
     else:
-        try:
-            k = int(float(k))
-        except:
-            errors.append("'k' must be a numeric value! Default (3) assumed.")
-            k = 3
-        else:
+        # coerce integer strings to ints
+        if isinstance(k, str):
+            if k.isdecimal():
+                k = int(k)
+
+        # then check value of the int
+        if isinstance(k, int):
             if k < 1 or k > 5:
-                errors.append("'k' must be between 1 and 5 inclusive! Default (3) assumed.")
-                k = 3
+                errors.append("'k' must be between 1 and 5 inclusive!")
+                return ({}, errors)
+        else:
+            # k is of an invalid type
+            errors.append("'k' must be an integer value between 1 and 5 inclusive!")
+            return ({}, errors)
         
     clean["k"] = k
     

@@ -9,6 +9,10 @@
 
 For this question, I will assume the application will  be built with foundation models instead of custom summarisation models with built-from-scratch architectures.
 
+# High-level diagram
+
+![Alt text](./q3.png)
+
 # Preprocessing
 
 When a document is fed into the application, I would implement the following preprocessing steps:
@@ -72,7 +76,3 @@ Quality of the summaries would be evaluated offline using model and human-based 
 For offline evaluation, reference summaries should be created by humans with subject matter expertise in the domain of each document. For extractive summarisation, the generated summary can be evaluated using ROUGE (measures overlap of words between generated and reference summaries). For abstractive summarisation, a semantic similarity scorer such as [BERTScore](https://medium.com/@abonia/bertscore-explained-in-5-minutes-0b98553bfb71) (for English) and the Malaya toolkit's semantic similarity module (for Malay) is preferred. For the retrieval-based summarisation strategy, the retrieval logic can also be evaluated using precision@k and recall@k metrics.
 
 Online evaluation can be done by allowing users to rate generated summaries and correct them in the application frontend. Data collected from this evaluation can be used to identify specific areas where the application performs poorly, such as a particular language or specific document topics/domains.
-
-# High-level diagram
-
-![Alt text](./q3.png)

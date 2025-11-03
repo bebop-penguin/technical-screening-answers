@@ -8,6 +8,12 @@
 
 For this question, I will assume the chatbot will leverage Azure AI Foundry and will be hosted on Microsoft Azure as it is the cloud platform I am most familiar with.
 
+# High-level diagram
+
+Orange box indicates the ingestion service as a Function App and green box indicates the inference service as a Container App.
+
+![Alt text](./q2.png)
+
 # Document Ingestion
 
 ## Data collection
@@ -75,10 +81,3 @@ Refine system prompts with more detailed instructions. Outline clear instruction
 Rerank retrieved chunks for more accurate results. Either use the built-in Semantic Reranker for Azure AI Search or implement a custom reranker using a lightweight LLM.
 
 For continuous development, monitor user feedback and experiment with improvements at the data (eg. adjusting chunking strategy) and model (eg. adjusting hyperparameters or reasoning steps) levels.
-
-# High-level diagram
-
-Orange box indicates the ingestion service as a Function App and green box indicates the inference service as a Container App.
-
-![Alt text](./q2.png)
-
